@@ -17,14 +17,14 @@ Built for the Celo **Agents Open for Business** hackathon (Loops House), Stablec
 | | |
 |---|---|
 | **Network** | Celo mainnet (chain 42220), live since 2026-11-25 |
-| **Real use** | **2 organizers.** Elysian Home (Enugu): **12 tickets to 12 different buyers, ₦18,102 paid out in cNGN**. Eleven Stars VIPs (Abuja): verified-humans event, **first ticket sold to a passport-verified member** (Self Agent ID #226) |
+| **Real use** | **3 organizers, 27 tickets, ₦51,299 paid out in naira.** Elysian Home (Enugu) **sold out 20 of 20 in under 3 days**. Eleven Stars VIPs (Abuja): 3 tickets to passport-verified members. All Stars Riverlane (Enugu): 4 tickets and counting |
 | **Stablecoin corridor** | USD₮ → cNGN on Textile FX (RFQ v2) for every sale, paid to the organizer's own wallet. Approve, swap and payout all carry our ERC-8021 tag |
 | **x402** | Fans and agents pay over x402 through Celo's facilitator. PayTo: `0x617B…184Fb` |
 | **Identity** | ERC-8004 agent **#10137**. Self Agent ID **#223** (verified, passport strength). Demo agent #224 |
 | **Self Agent ID in the product** | Verified-humans events refuse unsigned or unverified buyers (403) and count tickets per human, so a person's second agent gets 429. [Live proof](docs/self-agent-id-proof.md) |
 | **Fairness** | Fair Drop (a draw seeded by a Celo block hash), resale only at face value, a public fairness report for every event, QR tickets that check in once, and an optional VIP door check where the guest re-proves with their own passport |
 | **App** | Landing page with live chain data, events, event pages, organizer dashboard and door scanner, plus 15 more pages; built for phones; works in MiniPay |
-| **Tests** | 35 unit tests (ticket counter, per-human limits, settlement, tags, Fair Drop, resale, send-to-pay, fairness report, friendly errors) |
+| **Tests** | 39 unit tests (ticket counter, per-human limits, settlement, tags, Fair Drop, resale, send-to-pay, fairness report, friendly errors) |
 
 ## Contents
 
@@ -98,8 +98,12 @@ The x402 payments are sent by Celo's facilitator, so they don't carry our tag; t
 
 | Organizer | Event | Mode | Status |
 |---|---|---|---|
-| **Elysian Home** (Enugu) | [Elysian Home Laughter Night](https://kovenra.xyz/e/elysian-home-laughter-night-f3ddd2), Coal City Garden, 15 Dec 2026, ₦1,500 | Open (anyone with a wallet) | 12 of 20 sold to 12 different buyers, ₦18,102 in cNGN paid to the organizer. Shared in Elysian Home's own WhatsApp groups. [Fairness report](https://kovenra.xyz/e/elysian-home-laughter-night-f3ddd2/fair) |
-| **Eleven Stars VIPs** (Abuja) | [Eleven Stars VIP Summit](https://kovenra.xyz/e/eleven-stars-vip-summit-7d4add), Royalton Hotel, 20 Dec 2026, ₦5,000 | Verified humans, 1 per person | First ticket bought by a verified member (Self Agent ID #226): x402 [0x4626…0c57](https://celoscan.io/tx/0x4626477ac681dfb6ad64f73d6fdb767b32b2a250040bc0c5cd4092f2941d0c57), conversion [0x3ca7…3d32](https://celoscan.io/tx/0x3ca79e631ef966350753c8b15c563a181c912a9fc4bbdcf6036497a4375d3d32), payout ₦5,030.55 [0xf8b6…8776](https://celoscan.io/tx/0xf8b6b776236ff5db9c2837f8d78fdf839024b6fd0a71d4c9f683296f96ec8776). [Fairness report](https://kovenra.xyz/e/eleven-stars-vip-summit-7d4add/fair) |
+| **Elysian Home** (Enugu) | [Elysian Home Laughter Night](https://kovenra.xyz/e/elysian-home-laughter-night-f3ddd2), Coal City Garden, 15 Dec 2026, ₦1,500 | Open (anyone with a wallet) | **Sold out: 20 of 20** to 20 different buyers in under 3 days, ₦30,171 in cNGN paid to the organizer. Shared in Elysian Home's own WhatsApp groups. [Fairness report](https://kovenra.xyz/e/elysian-home-laughter-night-f3ddd2/fair) |
+| **Eleven Stars VIPs** (Abuja) | [Eleven Stars VIP Summit](https://kovenra.xyz/e/eleven-stars-vip-summit-7d4add), Royalton Hotel, 20 Dec 2026, ₦5,000 | Verified humans, 1 per person, Self door check | 3 tickets, all to members verified with their own passports, ₦15,091 paid. First buyer (Self Agent ID #226): x402 [0x4626…0c57](https://celoscan.io/tx/0x4626477ac681dfb6ad64f73d6fdb767b32b2a250040bc0c5cd4092f2941d0c57), conversion [0x3ca7…3d32](https://celoscan.io/tx/0x3ca79e631ef966350753c8b15c563a181c912a9fc4bbdcf6036497a4375d3d32), payout ₦5,030.55 [0xf8b6…8776](https://celoscan.io/tx/0xf8b6b776236ff5db9c2837f8d78fdf839024b6fd0a71d4c9f683296f96ec8776). [Fairness report](https://kovenra.xyz/e/eleven-stars-vip-summit-7d4add/fair) |
+| **All Stars Riverlane** (Enugu) | [End the Year Party](https://kovenra.xyz/e/end-the-year-party-828463), The Gate Hotel, 24 Dec 2026, ₦1,500 | Open (anyone with a wallet) | 4 of 20 sold, ₦6,036 paid to the organizer. [Fairness report](https://kovenra.xyz/e/end-the-year-party-828463/fair) |
+
+> "Wow this is very interested and a good way to be sold out with help of Kovenra, ticket sold out under 3days and tickets payments received in full. Thank you Kovenra. Looking forward to organising another programme."
+> — Elysian Home, Enugu branch, after selling out (message to us on WhatsApp, 30 Nov 2026, quoted as written)
 
 The buyers are the organizers' real audiences paying from their own phone wallets. None of the buyer wallets belongs to the Kovenra team.
 
@@ -153,7 +157,7 @@ Code: [`purchase.ts#L90`](app/src/lib/purchase.ts#L90) (gate), [`selfgate.ts#L42
 
 Kovenra's agent spends its own money, a fraction of a cent at a time, on [buy](https://usebuy.ai) (Celo's agent marketplace), over x402 from the agent wallet, capped at 2 cents a call and tagged with our ERC-8004 id:
 
-- **Payout wallet screening.** Before naira goes to an organizer, the agent checks their wallet against OFAC's sanctioned crypto addresses (0.002 USDC). A flagged wallet is never paid. Receipts: [Eleven Stars](https://celoscan.io/tx/0x4ab448c018a9dc2deabaa6c1669e22b292f0f2a32e2f49bf17a007d85fa2eb93), [Elysian Home](https://celoscan.io/tx/0x8a699966d016396b67d350b40aeee8f18d0fc76304395053058a9d424936cc80).
+- **Payout wallet screening.** Before naira goes to an organizer, the agent checks their wallet against OFAC's sanctioned crypto addresses (0.002 USDC). A flagged wallet is never paid. Receipts: [Eleven Stars](https://celoscan.io/tx/0x4ab448c018a9dc2deabaa6c1669e22b292f0f2a32e2f49bf17a007d85fa2eb93), [Elysian Home](https://celoscan.io/tx/0x8a699966d016396b67d350b40aeee8f18d0fc76304395053058a9d424936cc80), [All Stars Riverlane](https://celoscan.io/tx/0x7943bc94338e1a8cc84df137e3957737edf7d847dff33fdc50d03df0a6a3398c).
 - **Organizer check.** Fake-event scams come from fake pages. When an organizer gives their Instagram or X, the agent reads the public profile (0.005 USD₮) and the event page shows "Organizer checked" with what it found.
 
 Every paid call is listed on [kovenra.xyz/proof](https://kovenra.xyz/proof). Code: [`agentbuy.ts`](app/src/lib/agentbuy.ts).
@@ -197,7 +201,7 @@ Fan / AI agent ──(Self Agent ID signature + x402)──▶ kovenra.xyz/api  
 
 ## Verification and security
 
-- **Tests:** 35 unit tests in [`app/src/lib/kovenra.test.ts`](app/src/lib/kovenra.test.ts) cover the Self gate, per-human limits shared by two agents, mid-payment holds, capacity, underpayments, cNGN direct payments, single check-in, the VIP door check, settlement through Textile, tag encoding, forged ticket codes, Fair Drop ranking, face-value resale, send-to-pay and the fairness report.
+- **Tests:** 39 unit tests in [`app/src/lib/kovenra.test.ts`](app/src/lib/kovenra.test.ts) cover the Self gate, per-human limits shared by two agents, mid-payment holds, capacity, underpayments, cNGN direct payments, single check-in, the VIP door check, settlement through Textile, tag encoding, forged ticket codes, Fair Drop ranking, face-value resale, send-to-pay and the fairness report.
 - **Mainnet checks:** every sale above was checked onchain: the conversion and payout exist and carry the tag. The Self proof was run against the live counter.
 - **Secrets:** the settlement key lives only in Vercel; agent keys are git-ignored; the organizer dashboard needs a per-event key (403 without it); ticket QR codes are HMAC-signed.
 - **Internal review:** [AUDIT.md](AUDIT.md) lists what we checked, what we fixed and what is still a known limit.

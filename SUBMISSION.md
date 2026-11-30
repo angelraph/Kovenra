@@ -19,15 +19,18 @@ Tracks: **Stablecoin Corridors (Textile FX)** and **Self Agent ID: Verified Agen
 | Self Agent ID | **#223** ([info](https://agent-api.self.xyz/api/agent/info/42220/223)); demo agent #224 ([info](https://agent-api.self.xyz/api/agent/info/42220/224)) |
 | Attribution tag | `celo_09b3ddb9ca23` |
 | Region | Nigeria (Enugu) |
-| buy purchases (agent paying for services) | Payout wallet sanctions screening: [0x4ab4…eb93](https://celoscan.io/tx/0x4ab448c018a9dc2deabaa6c1669e22b292f0f2a32e2f49bf17a007d85fa2eb93), [0x8a69…cc80](https://celoscan.io/tx/0x8a699966d016396b67d350b40aeee8f18d0fc76304395053058a9d424936cc80). Code: `app/src/lib/agentbuy.ts` |
+| buy purchases (agent paying for services) | Payout wallet sanctions screening: [0x4ab4…eb93](https://celoscan.io/tx/0x4ab448c018a9dc2deabaa6c1669e22b292f0f2a32e2f49bf17a007d85fa2eb93), [0x8a69…cc80](https://celoscan.io/tx/0x8a699966d016396b67d350b40aeee8f18d0fc76304395053058a9d424936cc80), [0x7943…398c](https://celoscan.io/tx/0x7943bc94338e1a8cc84df137e3957737edf7d847dff33fdc50d03df0a6a3398c). Code: `app/src/lib/agentbuy.ts` |
 | Contact | Uzoechi Raphael, founder. X [@RaphElevator](https://x.com/RaphElevator), Telegram @raphdapope |
 
 ## Named users
 
 | Organizer | Job Kovenra does for them | Result so far |
 |---|---|---|
-| **Elysian Home** (Enugu) | Sells tickets for Elysian Home Laughter Night (Coal City Garden, 15 Dec, ₦1,500, 20 seats), converts every payment to naira on Textile FX and pays their wallet `0x1988…b98a`; their phone is the door scanner | 12 tickets to 12 different buyers, ₦18,102 in cNGN paid out. Buyers came from Elysian Home's own WhatsApp groups |
-| **Eleven Stars VIPs** (Abuja) | Sells Eleven Stars VIP Summit (Royalton Hotel, 20 Dec, ₦5,000, 10 seats) to verified humans only, one ticket each, naira to `0x19b8…dc68` | First ticket bought by a passport-verified member (Self #226): [x402 payment](https://celoscan.io/tx/0x4626477ac681dfb6ad64f73d6fdb767b32b2a250040bc0c5cd4092f2941d0c57), [conversion](https://celoscan.io/tx/0x3ca79e631ef966350753c8b15c563a181c912a9fc4bbdcf6036497a4375d3d32), [payout ₦5,030.55](https://celoscan.io/tx/0xf8b6b776236ff5db9c2837f8d78fdf839024b6fd0a71d4c9f683296f96ec8776) |
+| **Elysian Home** (Enugu) | Sells tickets for Elysian Home Laughter Night (Coal City Garden, 15 Dec, ₦1,500, 20 seats), converts every payment to naira on Textile FX and pays their wallet `0x1988…b98a`; their phone is the door scanner | **Sold out 20 of 20 in under 3 days**, 20 different buyers, ₦30,171 in cNGN paid out. Buyers came from Elysian Home's own WhatsApp groups |
+| **Eleven Stars VIPs** (Abuja) | Sells Eleven Stars VIP Summit (Royalton Hotel, 20 Dec, ₦5,000, 10 seats) to verified humans only, one ticket each, naira to `0x19b8…dc68` | 3 tickets, all to passport-verified members, ₦15,091 paid; Self check at the door. First buyer (Self #226): [x402 payment](https://celoscan.io/tx/0x4626477ac681dfb6ad64f73d6fdb767b32b2a250040bc0c5cd4092f2941d0c57), [conversion](https://celoscan.io/tx/0x3ca79e631ef966350753c8b15c563a181c912a9fc4bbdcf6036497a4375d3d32), [payout ₦5,030.55](https://celoscan.io/tx/0xf8b6b776236ff5db9c2837f8d78fdf839024b6fd0a71d4c9f683296f96ec8776) |
+| **All Stars Riverlane** (Enugu) | Sells End the Year Party (The Gate Hotel, 24 Dec, ₦1,500, 20 seats), naira to `0x4701…10ce` | 4 tickets so far, ₦6,036 paid out |
+
+> "Wow this is very interested and a good way to be sold out with help of Kovenra, ticket sold out under 3days and tickets payments received in full. Thank you Kovenra. Looking forward to organising another programme." — Elysian Home, Enugu branch (WhatsApp, 30 Nov 2026, quoted as written)
 
 Every sale, conversion and payout: https://kovenra.xyz/proof. Per-event reports: [Elysian](https://kovenra.xyz/e/elysian-home-laughter-night-f3ddd2/fair), [Eleven Stars](https://kovenra.xyz/e/eleven-stars-vip-summit-7d4add/fair).
 

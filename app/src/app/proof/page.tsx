@@ -33,6 +33,10 @@ export default async function Proof() {
           <div><span className="eyebrow">Paid to organizers</span><div className="big-num" style={{ marginTop: 14 }}>{naira(ngn)}</div></div>
           <div><span className="eyebrow">Bots turned away</span><div className="big-num goldtext" style={{ marginTop: 14 }}>{blocked}</div></div>
         </div>
+        <blockquote className="card" style={{ marginTop: 22 }}>
+          <p style={{ fontSize: 18, lineHeight: 1.5 }}>&ldquo;Wow this is very interested and a good way to be sold out with help of Kovenra, ticket sold out under 3days and tickets payments received in full. Thank you Kovenra. Looking forward to organising another programme.&rdquo;</p>
+          <p className="small muted" style={{ marginTop: 10 }}>Elysian Home, Enugu branch, after their Laughter Night sold out 20 of 20</p>
+        </blockquote>
         <Reveal>
           <div className="list" style={{ marginTop: 22 }}>
             {rows.length === 0 && <div className="list-row muted">No sales yet. The first one will appear here with its transactions.</div>}
