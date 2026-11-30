@@ -315,6 +315,20 @@ export default function BuyPanel(p: Props) {
                   </details>
                 </div>
               )}
+              {link?.qr && mobile && (
+                <details className="notice" style={{ textAlign: "left" }}>
+                  <summary className="small" style={{ cursor: "pointer" }}><b>Phone has no NFC?</b> Use a friend&apos;s phone for the passport scan</summary>
+                  <ol className="small muted" style={{ margin: "8px 0 0 18px", lineHeight: 1.7 }}>
+                    <li>Borrow any phone that has NFC (most newer Android phones, and every iPhone 7 or newer)</li>
+                    <li>On that phone, open the <b>Self</b> app and add <b>your own passport</b></li>
+                    <li>In Self, tap scan and point it at this code</li>
+                    <li>Approve. Keep this page open: it moves on by itself, and you pay here on your own phone</li>
+                  </ol>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={link.qr} alt="Scan with Self on another phone" style={{ width: 220, height: 220, margin: "12px auto 0", display: "block", background: "#fff", borderRadius: 12, padding: 8 }} />
+                  <p className="small faint" style={{ marginTop: 8 }}>Your ticket stays on your phone. Your friend can remove your passport from their Self app afterwards.</p>
+                </details>
+              )}
               {link && !inMiniPay && (
                 <a className="btn btn-block" href={mobile ? selfAppLink(link.deepLink) : link.deepLink} target={mobile ? undefined : "_blank"} rel="noopener noreferrer">Open the Self app</a>
               )}
