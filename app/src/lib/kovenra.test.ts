@@ -613,3 +613,21 @@ describe("agent purchases on buy", () => {
     expect(r.settleStatus).toBe("failed");
   });
 });
+
+describe("open events: the last seat", () => {
+  it("a buyer who got a price for the last seat can pay for it", async () => {
+    const store = new MemoryStore();
+    const e = makeEvent({ humansOnly: false, minAge: 0, capacity: 1, perPersonLimit: 1 });
+    await store.createEvent(e);
+    const deps: PurchaseDeps = { store, verifier: new FakeVerifier(), gateway: new FakeGateway(), rate: async () => RATE, settler: SETTLER };
+    const quote = await purchase(e, req(null), deps);
+    expect(quote.status).toBe(402);
+    // Another person asking for a price meanwhile must not take the seat either.
+    expect((await purchase(e, req(null), deps)).status).toBe(402);
+    const accepts = (quote.body as { accepts: PaymentRequirements[] }).accepts;
+    const p = { ...pay(accepts[0]), payload: { signature: "0xsig", authorization: { from: "0x4444444444444444444444444444444444444444" } } } as PaymentPayload;
+    const paid = await purchase(e, req(null, p), deps);
+    expect(paid.status).toBe(200);
+    expect((await purchase(e, req(null), deps)).status).toBe(409); // now truly sold out
+  });
+});

@@ -37,6 +37,12 @@ const SELF_HELP = "https://docs.self.xyz/agent-id/quickstart";
 
 /** Live NGN per USD₮ from Textile's public feed, cached briefly. */
 let rateCache: { v: string; at: number } | null = null;
+/** The wallet that signed an x402 "exact" payment (EIP-3009 authorization.from), if present. */
+function payerOf(payload: ReturnType<typeof readPaymentHeader>): string | null {
+  const from = (payload?.payload as { authorization?: { from?: unknown } } | undefined)?.authorization?.from;
+  return typeof from === "string" && /^0x[0-9a-fA-F]{40}$/.test(from) ? from : null;
+}
+
 export async function liveRate(): Promise<string> {
   if (rateCache && Date.now() - rateCache.at < 30_000) return rateCache.v;
   const fresh = getUsdtNgn().then((t) => {
@@ -129,10 +135,30 @@ export async function purchase(event: EventRec, req: PurchaseRequest, deps: Purc
     if (!d.ok) return json(d.status, d.body);
   }
 
+  // Open events have no human id. The unpaid request and the paid retry must count as the SAME
+  // buyer, or the buyer's own quote-time hold blocks their payment on the last seat. So on open
+  // events a price quote reserves nothing, and the paid request holds the seat under the paying
+  // wallet (stable across retries).
+  const payload = readPaymentHeader(req.header);
+  let quoteOnly = false;
+  let resaleQuote = false;
+  if (nullifier === "0") {
+    const payer = payerOf(payload);
+    if (payer) agentAddress = `wallet:${payer.toLowerCase()}`;
+    if (!payload) {
+      quoteOnly = true;
+      if ((await store.seatsTaken(event.id, now)) >= event.capacity) {
+        const listed = (await store.listTickets(event.id)).some((t) => t.status === "listed");
+        if (!listed) return json(409, { error: "sold_out", message: "Sold out. Tickets handed back by their owners reappear here at face value." });
+        resaleQuote = true;
+      }
+    }
+  }
+
   // 2. One person, N tickets: hold a seat counted against this human, across all their agents.
   const limitMessage = `Limit reached: ${event.perPersonLimit} ticket${event.perPersonLimit > 1 ? "s" : ""} per person. Your other agents share this limit.`;
   const holdKey = holdKeyFor(event.id, nullifier, agentAddress);
-  const held = await store.hold(event.id, nullifier, holdKey, now, { capacity: event.capacity, perPerson: event.perPersonLimit });
+  const held = quoteOnly ? true : await store.hold(event.id, nullifier, holdKey, now, { capacity: event.capacity, perPerson: event.perPersonLimit });
   let listing: TicketRec | null = null;
   if (!held) {
     const seats = await store.seatsTaken(event.id, now);
@@ -154,10 +180,9 @@ export async function purchase(event: EventRec, req: PurchaseRequest, deps: Purc
   const settler = deps.settler ?? settlerAddressFromEnv();
   if (!settler) return json(503, { error: "not_configured", message: "Ticket sales are not switched on yet." });
   const price = await priceFor(event, await (deps.rate ?? liveRate)());
-  const offered = await deps.gateway.requirements({ settler, organizer: listing ? settler : getAddress(event.payoutAddress), price });
-  const description = listing ? `1 ticket (face-value resale): ${event.title}` : `1 ticket: ${event.title}`;
+  const offered = await deps.gateway.requirements({ settler, organizer: listing || resaleQuote ? settler : getAddress(event.payoutAddress), price });
+  const description = listing || resaleQuote ? `1 ticket (face-value resale): ${event.title}` : `1 ticket: ${event.title}`;
 
-  const payload = readPaymentHeader(req.header);
   if (!payload) {
     const pr = await deps.gateway.paymentRequired(offered, req.url, description);
     return json(402, { ...pr, kovenra: { event: event.slug, priceNgn: price.ngn.toString(), priceUsdt: price.usdt.toString() } } as never, {
