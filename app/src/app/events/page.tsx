@@ -3,7 +3,7 @@ import EventCard from "@/components/EventCard";
 import PageHead, { CtaBand } from "@/components/PageHead";
 import { Reveal } from "@/components/motion";
 import { publicEvent, soldOf } from "@/lib/api";
-import { getStore } from "@/lib/store";
+import { getStore, isPublic } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Events", description: "Upcoming events on Kovenra. Fair tickets for real people across Nigeria." };
@@ -11,7 +11,7 @@ export const metadata = { title: "Events", description: "Upcoming events on Kove
 async function upcoming() {
   try {
     const store = getStore();
-    const events = await store.listEvents(200);
+    const events = (await store.listEvents(200)).filter(isPublic);
     const now = Date.now();
     const live = events.filter((e) => Date.parse(e.startsAt) > now - 6 * 3600_000).sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
     return Promise.all(live.map(async (e) => publicEvent(e, soldOf(await store.listTickets(e.id)))));

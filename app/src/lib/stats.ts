@@ -2,7 +2,7 @@ import { createPublicClient, formatGwei, http } from "viem";
 import { celo } from "viem/chains";
 import { formatNaira } from "./chain";
 import { env } from "./env";
-import { countsAsSeat, getStore } from "./store";
+import { countsAsSeat, getStore, isPublic } from "./store";
 
 /** Live, real numbers only. Nothing here is simulated. */
 export type LiveStats = {
@@ -23,7 +23,7 @@ let cache: { at: number; data: LiveStats } | null = null;
 export async function liveStats(): Promise<LiveStats> {
   if (cache && Date.now() - cache.at < 10_000) return cache.data;
   const store = getStore();
-  const events = await store.listEvents(500);
+  const events = (await store.listEvents(500)).filter(isPublic);
   const now = Date.now();
   let ticketsSold = 0;
   let checkedIn = 0;

@@ -8,7 +8,7 @@ import type { PaymentGateway } from "./payments";
 import { purchase, type PurchaseDeps, type PurchaseRequest } from "./purchase";
 import type { GateInput, GateResult, HumanVerifier } from "./selfgate";
 import { settleTicket, type Chain } from "./settle";
-import { MemoryStore, setStoreForTests, type EventRec, type TicketRec } from "./store";
+import { MemoryStore, isPublic, setStoreForTests, type EventRec, type TicketRec } from "./store";
 import { buildApi } from "./api";
 import { confirmAtDoor, needsDoorCheck } from "./door";
 import { cleanHandle, readProfile } from "./agentbuy";
@@ -629,5 +629,12 @@ describe("open events: the last seat", () => {
     const paid = await purchase(e, req(null, p), deps);
     expect(paid.status).toBe(200);
     expect((await purchase(e, req(null), deps)).status).toBe(409); // now truly sold out
+  });
+});
+
+describe("sandbox listings", () => {
+  it("are never counted as public events", () => {
+    expect(isPublic(makeEvent())).toBe(true);
+    expect(isPublic(makeEvent({ sandbox: true }))).toBe(false);
   });
 });

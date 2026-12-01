@@ -63,6 +63,11 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
               </span>
             </a>
           )}
+          {e.sandbox && (
+            <div className="notice" style={{ marginTop: 12 }}>
+              <b>Developer sandbox.</b> This listing lets developers test paying Kovenra over x402 on Celo. It is not a real event, it is hidden from our events list, and its sales are never counted in Kovenra&apos;s numbers.
+            </div>
+          )}
           <div className="bar"><span style={{ width: `${Math.min(100, (e.sold / e.capacity) * 100)}%` }} /></div>
           {e.description && <p style={{ whiteSpace: "pre-wrap", marginTop: 16, color: "#d4d4d8" }}>{e.description}</p>}
           <div className="card card-tight small muted" style={{ marginTop: 20 }}>

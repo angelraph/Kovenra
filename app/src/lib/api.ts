@@ -9,7 +9,7 @@ import { getVerifier } from "./selfgate";
 import { liveChain, settlePending, settleTicket } from "./settle";
 import { identityStatus, registerIdentity, updateIdentityURI } from "./erc8004";
 import { chainPulse, liveStats } from "./stats";
-import { countsAsSeat, getStore, type EventRec, type TicketRec } from "./store";
+import { countsAsSeat, getStore, isPublic, type EventRec, type TicketRec } from "./store";
 import { drawResult, ensureDraw, entryHash, phase as dropPhase } from "./drop";
 import { fairnessReport } from "./report";
 import { confirmAtDoor, needsDoorCheck } from "./door";
@@ -56,6 +56,7 @@ export function publicEvent(e: EventRec, sold: number, entries?: number) {
     minAge: e.minAge,
     humansOnly: e.humansOnly,
     doorCheck: Boolean(e.humansOnly && e.doorCheck),
+    sandbox: Boolean(e.sandbox),
     organizerCheck: e.organizerCheck ?? null,
     payoutChecked: e.payoutCheck ? { sanctioned: e.payoutCheck.sanctioned, checkedAt: e.payoutCheck.checkedAt, paymentTx: e.payoutCheck.paymentTx } : null,
     organizerName: e.organizerName,
@@ -179,7 +180,7 @@ export function buildApi(defer: Defer) {
 
   app.get("/events", async (c) => {
     const store = getStore();
-    const events = await store.listEvents(100);
+    const events = (await store.listEvents(100)).filter(isPublic);
     const now = Date.now();
     const out = await Promise.all(events.map(async (e) => publicEvent(e, soldOf(await store.listTickets(e.id)))));
     return c.json({ events: out.filter((e) => Date.parse(e.startsAt) > now - 6 * 3600_000) });
@@ -525,16 +526,19 @@ export function buildApi(defer: Defer) {
     const e = await store.getEventBySlug(c.req.param("slug"));
     if (!e) return c.json({ error: "not_found" }, 404);
     if (!checkAdmin(e, c.req.header("x-admin-key"))) return c.json({ error: "forbidden" }, 403);
-    const { doorCheck } = (await c.req.json().catch(() => ({}))) as { doorCheck?: unknown };
-    if (typeof doorCheck !== "boolean") return c.json({ error: "invalid" }, 400);
-    if (doorCheck && !e.humansOnly) return c.json({ error: "invalid", message: "The door check needs the verified-humans rule." }, 400);
-    await store.updateEvent(e.id, { doorCheck });
-    return c.json({ doorCheck }, 200);
+    const { doorCheck, sandbox } = (await c.req.json().catch(() => ({}))) as { doorCheck?: unknown; sandbox?: unknown };
+    if (typeof doorCheck !== "boolean" && typeof sandbox !== "boolean") return c.json({ error: "invalid" }, 400);
+    if (doorCheck === true && !e.humansOnly) return c.json({ error: "invalid", message: "The door check needs the verified-humans rule." }, 400);
+    const patch: Partial<EventRec> = {};
+    if (typeof doorCheck === "boolean") patch.doorCheck = doorCheck;
+    if (typeof sandbox === "boolean") patch.sandbox = sandbox;
+    await store.updateEvent(e.id, patch);
+    return c.json(patch, 200);
   });
 
   // What Kovenra's agent paid for on buy (organizer checks and wallet screening), with receipts.
   app.get("/agent-purchases", async (c) => {
-    const events = await getStore().listEvents();
+    const events = (await getStore().listEvents()).filter(isPublic);
     const rows: { event: string; service: string; priceUsd: string; paymentTx: string | null; at: string; result: string }[] = [];
     for (const e of events) {
       if (e.organizerCheck) rows.push({ event: e.title, service: e.organizerCheck.platform === "instagram" ? "buy · Instagram profile" : "buy · X profile", priceUsd: e.organizerCheck.priceUsd, paymentTx: e.organizerCheck.paymentTx, at: e.organizerCheck.checkedAt, result: e.organizerCheck.found ? `@${e.organizerCheck.handle} found${e.organizerCheck.followers !== undefined ? `, ${e.organizerCheck.followers} followers` : ""}` : `@${e.organizerCheck.handle} not found` });
@@ -551,7 +555,7 @@ export function buildApi(defer: Defer) {
     const events = new Map<string, EventRec | null>();
     for (const t of tickets) if (!events.has(t.eventId)) events.set(t.eventId, await store.getEvent(t.eventId));
     return c.json({
-      sales: tickets.map((t) => ({
+      sales: tickets.filter((t) => isPublic(events.get(t.eventId) ?? {})).map((t) => ({
         event: events.get(t.eventId)?.title ?? "",
         at: t.createdAt,
         paidToken: t.paidToken,

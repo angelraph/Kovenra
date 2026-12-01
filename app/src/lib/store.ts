@@ -30,7 +30,12 @@ export interface EventRec {
   organizerCheck?: import("./agentbuy").OrganizerCheck;
   /** OFAC screening of the payout wallet, paid by Kovenra's agent through buy. */
   payoutCheck?: import("./agentbuy").WalletCheck;
+  /** Developer sandbox listing: works by direct link, hidden from public lists, never counted in Kovenra's sales. */
+  sandbox?: boolean;
 }
+
+/** Real events only. Sandbox listings never appear in public lists or totals. */
+export const isPublic = (e: { sandbox?: boolean }) => !e.sandbox;
 
 export interface DropInfo {
   /** Entries close at this time (ISO). */

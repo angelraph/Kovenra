@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { env } from "@/lib/env";
-import { getStore } from "@/lib/store";
+import { getStore, isPublic } from "@/lib/store";
 
 export const revalidate = 300;
 
@@ -10,7 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = env.baseUrl;
   const pages: MetadataRoute.Sitemap = PAGES.map((p) => ({ url: `${base}${p}`, changeFrequency: "weekly", priority: p === "" ? 1 : 0.6 }));
   try {
-    const events = await getStore().listEvents(200);
+    const events = (await getStore().listEvents(200)).filter(isPublic);
     for (const e of events) {
       pages.push({ url: `${base}/e/${e.slug}`, changeFrequency: "daily", priority: 0.8 });
       pages.push({ url: `${base}/e/${e.slug}/fair`, changeFrequency: "daily", priority: 0.5 });

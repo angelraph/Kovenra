@@ -1,7 +1,7 @@
 import PageHead from "@/components/PageHead";
 import { Reveal } from "@/components/motion";
 import { celoscanTx, naira, usd } from "@/lib/format";
-import { getStore } from "@/lib/store";
+import { getStore, isPublic } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Live proof", description: "Every ticket sold on Kovenra, with its payment, naira conversion and payout on Celo." };
@@ -13,9 +13,11 @@ export default async function Proof() {
   const bought: { event: string; service: string; priceUsd: string; paymentTx: string | null; at: string; result: string }[] = [];
   try {
     const store = getStore();
-    rows = await store.allTickets(300);
+    const all = await store.allTickets(300);
+    const hidden = new Set((await store.listEvents(500)).filter((e) => !isPublic(e)).map((e) => e.id));
+    rows = all.filter((t) => !hidden.has(t.eventId));
     for (const t of rows) if (!titles.has(t.eventId)) titles.set(t.eventId, (await store.getEvent(t.eventId))?.title ?? "");
-    for (const e of await store.listEvents(500)) {
+    for (const e of (await store.listEvents(500)).filter(isPublic)) {
       blocked += (await store.rejections(e.id)).length;
       if (e.organizerCheck) bought.push({ event: e.title, service: e.organizerCheck.platform === "instagram" ? "Instagram profile check" : "X profile check", priceUsd: e.organizerCheck.priceUsd, paymentTx: e.organizerCheck.paymentTx, at: e.organizerCheck.checkedAt, result: e.organizerCheck.found ? `@${e.organizerCheck.handle} is real` : `@${e.organizerCheck.handle} not found` });
       if (e.payoutCheck) bought.push({ event: e.title, service: "Payout wallet sanctions check", priceUsd: e.payoutCheck.priceUsd, paymentTx: e.payoutCheck.paymentTx, at: e.payoutCheck.checkedAt, result: e.payoutCheck.sanctioned ? "flagged, payouts stopped" : "clear" });
