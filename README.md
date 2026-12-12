@@ -2,22 +2,25 @@
 
 **Fair tickets for real people, paid in naira, on Celo.**
 
+> 🥇 **1st place, Stablecoin Corridors ($1,000)** at Celo's Agents Open for Business hackathon. [See Celo's announcement](https://x.com/Celo/status/2131374755643314362).
+
 Kovenra is a ticket counter for events in Nigeria that counts people, not accounts. Organizers list an event in two minutes. Fans pay the naira price in dollars (USD₮) over x402 from their phone, and Kovenra's agent converts it to naira (cNGN) on Textile FX and pays the organizer's own wallet within seconds. For shows that sell out, every buyer proves once with Self Agent ID that they are a real, unique person, and all of one person's AI agents share that person's limit. No bots, no touts, no waiting for a payout.
 
-[**Live app: kovenra.xyz**](https://kovenra.xyz) · [**Demo video (2:55)**](https://youtu.be/4DXQQ04w0ao) · [Every sale, live](https://kovenra.xyz/proof) · [Post on X](https://x.com/RaphElevator/status/2126167520813990031) · [Submission](SUBMISSION.md) · [Agent](AGENT.md) · [Self Agent ID proof](docs/self-agent-id-proof.md) · [Internal review](AUDIT.md)
+[**Live app: kovenra.xyz**](https://kovenra.xyz) · [**Demo video (2:55)**](https://youtu.be/4DXQQ04w0ao) · [Every sale, live](https://kovenra.xyz/proof) · [Post on X](https://x.com/RaphElevator/status/2126167520813990031) · [🥇 Winner announcement](https://x.com/Celo/status/2131374755643314362) · [Submission](SUBMISSION.md) · [Agent](AGENT.md) · [Self Agent ID proof](docs/self-agent-id-proof.md) · [Internal review](AUDIT.md)
 
 [![Watch the Kovenra demo (2:55)](media/demo-thumbnail.png)](https://youtu.be/4DXQQ04w0ao)
 
 *Watch the 2:55 demo on YouTube. It walks through the live site; how it was made is in [video/README.md](video/README.md).*
 
-Built for the Celo **Agents Open for Business** hackathon (Loops House), Stablecoin Corridors and Self Agent ID tracks.
+Built for the Celo **Agents Open for Business** hackathon (Loops House), Stablecoin Corridors and Self Agent ID tracks. **Kovenra won 1st place in Stablecoin Corridors** ($1,000 of the $2,000 bounty for agents moving money between local currencies through Textile), announced by Celo on 11 Dec 2026.
 
 ## At a glance
 
 | | |
 |---|---|
+| **Award** | 🥇 1st place, Stablecoin Corridors ($1,000), Agents Open for Business. [Announcement](https://x.com/Celo/status/2131374755643314362) |
 | **Network** | Celo mainnet (chain 42220), live since 2026-11-25 |
-| **Real use** | **4 organizers in 3 cities, 42 tickets, ₦77,441 paid out in naira.** Elysian Home (Enugu) **sold out 20 of 20 in under 3 days**. All Stars Riverlane (Enugu): 18 of 20 sold. Eleven Stars VIPs (Abuja): 4 of 10 sold, verified humans only (Self Agent ID). Elysian Home and Properties (Asaba): 0 of 30, just listed |
+| **Real use** | **4 organizers in 3 cities, 43 tickets, ₦78,950 paid out in naira.** Elysian Home (Enugu) **sold out 20 of 20 in under 3 days**. All Stars Riverlane (Enugu): 19 of 20 sold. Eleven Stars VIPs (Abuja): 4 of 10 sold, verified humans only (Self Agent ID). Elysian Home and Properties (Asaba): 0 of 30, just listed |
 | **Stablecoin corridor** | USD₮ → cNGN on Textile FX (RFQ v2) for every sale, paid to the organizer's own wallet. Approve, swap and payout all carry our ERC-8021 tag |
 | **x402** | Fans and agents pay over x402 through Celo's facilitator. PayTo: `0x617B…184Fb` |
 | **Identity** | ERC-8004 agent **#10137**. Self Agent ID **#223** (verified, passport strength). Demo agent #224 |
@@ -100,7 +103,7 @@ The x402 payments are sent by Celo's facilitator, so they don't carry our tag; t
 |---|---|---|---|
 | **Elysian Home** (Enugu) | [Elysian Home Laughter Night](https://kovenra.xyz/e/elysian-home-laughter-night-f3ddd2), Coal City Garden, 15 Dec 2026, ₦1,500 | Open (anyone with a wallet) | **Sold out: 20 of 20** to 20 different buyers in under 3 days, ₦30,171 in cNGN paid to the organizer. Shared in Elysian Home's own WhatsApp groups. [Fairness report](https://kovenra.xyz/e/elysian-home-laughter-night-f3ddd2/fair) |
 | **Eleven Stars VIPs** (Abuja) | [Eleven Stars VIP Summit](https://kovenra.xyz/e/eleven-stars-vip-summit-7d4add), Royalton Hotel, 20 Dec 2026, ₦5,000 | Verified humans, 1 per person, Self door check | 4 of 10 sold, all to members verified with their own passports, ₦20,122 paid. First buyer (Self Agent ID #226): x402 [0x4626…0c57](https://celoscan.io/tx/0x4626477ac681dfb6ad64f73d6fdb767b32b2a250040bc0c5cd4092f2941d0c57), conversion [0x3ca7…3d32](https://celoscan.io/tx/0x3ca79e631ef966350753c8b15c563a181c912a9fc4bbdcf6036497a4375d3d32), payout ₦5,030.55 [0xf8b6…8776](https://celoscan.io/tx/0xf8b6b776236ff5db9c2837f8d78fdf839024b6fd0a71d4c9f683296f96ec8776). [Fairness report](https://kovenra.xyz/e/eleven-stars-vip-summit-7d4add/fair) |
-| **All Stars Riverlane** (Enugu) | [End the Year Party](https://kovenra.xyz/e/end-the-year-party-828463), The Gate Hotel, 24 Dec 2026, ₦1,500 | Open (anyone with a wallet) | 18 of 20 sold to 18 different buyers, ₦27,148 paid to the organizer. [Fairness report](https://kovenra.xyz/e/end-the-year-party-828463/fair) |
+| **All Stars Riverlane** (Enugu) | [End the Year Party](https://kovenra.xyz/e/end-the-year-party-828463), The Gate Hotel, 24 Dec 2026, ₦1,500 | Open (anyone with a wallet) | 19 of 20 sold to 19 different buyers, ₦28,657 paid to the organizer. [Fairness report](https://kovenra.xyz/e/end-the-year-party-828463/fair) |
 | **Elysian Home and Properties** (Asaba) | [Elysian Home End of Year Party](https://kovenra.xyz/e/elysian-home-end-of-year-party-741138), Hylightbar and Lounge, 19 Dec 2026, ₦2,000 | Open, 1 per person | Just listed: 0 of 30 sold. Payout wallet screened before listing. [Fairness report](https://kovenra.xyz/e/elysian-home-end-of-year-party-741138/fair) |
 
 > "Wow this is very interested and a good way to be sold out with help of Kovenra, ticket sold out under 3days and tickets payments received in full. Thank you Kovenra. Looking forward to organising another programme."
